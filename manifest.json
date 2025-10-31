@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Assistant LinkedIn",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "Propose des réponses aux commentaires LinkedIn en un clic.",
   "action": {
     "default_title": "Assistant LinkedIn"
