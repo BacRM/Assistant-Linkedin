@@ -1,0 +1,55 @@
+diff --git a/manifest.json b/manifest.json
+--- a/manifest.json
++++ b/manifest.json
+@@
+-  "version": "1.4.8",
++  "version": "1.4.9",
+
+diff --git a/popup.html b/popup.html
+--- a/popup.html
++++ b/popup.html
+@@
+-    <script src="popup.js"></script>
++    <script src="popup.js" defer></script>
+
+diff --git a/options.html b/options.html
+--- a/options.html
++++ b/options.html
+@@
+-    <script src="options.js"></script>
++    <script src="options.js" defer></script>
+
+diff --git a/contentScript.js b/contentScript.js
+--- a/contentScript.js
++++ b/contentScript.js
+@@
+ (function() {
++  // --- CSP helper: bloque toute insertion HTML risquée ---
++  function setSafeHTML(node, html) {
++    if (/<script\\b/i.test(html) || /\\son[a-z]+\\s*=/.test(html)) {
++      console.warn('CSP: HTML bloqué (script/handler détecté).');
++      node.textContent = html.replace(/<[^>]+>/g, '');
++      return;
++    }
++    node.innerHTML = html;
++  }
+@@
+-  function insertSuggestion(editor, text) {
++  function insertSuggestion(editor, text) {
+     if (!editor || !text) return;
+     editor.focus();
+-    const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\\n/g, '<br>');
+-    editor.innerHTML = safe;
++    const safe = text
++      .replace(/&/g, '&amp;')
++      .replace(/</g, '&lt;')
++      .replace(/>/g, '&gt;')
++      .replace(/\\n/g, '<br>');
++    setSafeHTML(editor, safe);
+     const range = document.createRange();
+     range.selectNodeContents(editor);
+     range.collapse(false);
+     const sel = window.getSelection();
+     sel.removeAllRanges();
+     sel.addRange(range);
+   }

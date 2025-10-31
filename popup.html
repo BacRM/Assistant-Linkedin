@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Assistant LinkedIn — Menu</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'self'; base-uri 'self';"/>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 12px; width: 380px; }
+      h3 { margin: 0 0 8px; font-size: 16px; }
+      label { display: block; margin: 8px 0 4px; font-weight: 600; }
+      select, input[type="checkbox"], textarea, input[type="number"] { margin-top: 4px; font: inherit; }
+      textarea { width: 100%; min-height: 70px; resize: vertical; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .hint { color: #666; font-size: 12px; margin-top: 8px; }
+      button { margin-top: 8px; padding: 6px 10px; }
+      .ok { color: #0a7; font-weight: 600; }
+      .warn { color: #a70; font-weight: 600; }
+      .err { color: #b00; font-weight: 600; }
+      pre { background: #f6f6f6; padding: 8px; border-radius: 6px; white-space: pre-wrap; }
+      .errorbox { background:#fff5f5; border:1px solid #f1c0c0; padding:8px; border-radius:6px; color:#b00; display:none; }
+    </style>
+  </head>
+  <body>
+    <h3>Assistant LinkedIn</h3>
+    <div class="row">
+      <label for="defaultStyle">Style par défaut</label>
+      <select id="defaultStyle">
+        <option value="short">Courte</option>
+        <option value="engaging">Engageante</option>
+        <option value="professional">Professionnelle</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="language">Langue</label>
+      <select id="language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="numLines">Nombre de lignes</label>
+      <input id="numLines" type="number" min="1" max="5" step="1" value="1" />
+    </div>
+    <div class="row">
+      <label for="useGpt">Utiliser GPT</label>
+      <input id="useGpt" type="checkbox" />
+    </div>
+    <label for="customPrompt">Consignes personnalisées (optionnel)</label>
+    <textarea id="customPrompt" placeholder="Ex.: Ton bienveillant, éviter les emojis, poser une question ouverte…"></textarea>
+    <div id="apiState" class="hint">État API : …</div>
+    <div id="errorBox" class="errorbox"></div>
+    <div class="hint">Raccourci : <b>Ctrl + Shift + L</b> insère une réponse avec le style par défaut.</div>
+
+    <hr style="margin:10px 0;">
+    <label for="testContext">Tester GPT (prévisualisation)</label>
+    <textarea id="testContext" placeholder="Colle ici un extrait de post ou de commentaire LinkedIn pour tester la génération..."></textarea>
+    <div class="row" style="justify-content:flex-start; gap:8px;">
+      <button id="testGpt">Tester la génération</button>
+      <button id="diagnose">Diagnostiquer</button>
+      <button id="save">Enregistrer la configuration</button>
+      <button id="openOptions">Ouvrir les options</button>
+    </div>
+    <div id="testStatus" class="hint"></div>
+    <pre id="testOutput" style="display:none;"></pre>
+
+    <script src="popup.js" defer></script>
+  </body>
+</html>
