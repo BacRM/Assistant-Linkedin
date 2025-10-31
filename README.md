@@ -1,33 +1,14 @@
-# Reformulation à chaque clic (React)
+# Assistant LinkedIn
 
-Ce mini-projet fournit un composant **ProposerReponse** qui reformule le texte affiché à chaque clic sur le bouton **"Proposez une réponse"**.
+### v1.4.1 — Test GPT dans le menu
+- Ajout d’un bouton **Tester la génération** dans le popup.
+- Prévisualisation de la réponse GPT directement dans le menu.
 
-## Fichiers
-- `src/components/ProposerReponse.jsx` : le composant React autonome.
-- `src/App.jsx` : exemple d’intégration.
+### v1.4.2 — Config avancée
+- Ajout **Nombre de lignes**, **Langue de rédaction**, et bouton **Enregistrer la configuration** dans le menu.
+- Les paramètres sont pris en compte par la génération GPT et locale.
 
-## Utilisation rapide
-1. Copiez le dossier `src/` dans votre projet React.
-2. Importez le composant :
-
-```jsx
-import ProposerReponse from "./components/ProposerReponse";
-```
-
-3. Utilisez-le :
-```jsx
-<ProposerReponse originalText="Votre texte ici" />
-```
-
-Vous pouvez aussi passer vos propres variantes :
-```jsx
-const variantesPerso = [
-  (t) => t,
-  (t) => `Autrement dit : ${t}`,
-  (t) => `En d'autres termes, ${t}`,
-];
-<ProposerReponse originalText="..." variants={variantesPerso} />
-```
-
-## Astuce
-Le composant évite les répétitions jusqu’à épuisement des variantes, puis remélange et recommence.
+### v1.4.5 — Prompt personnalisé
+- Ajout d’un champ **Consignes personnalisées** (popup + options).
+- Si rempli, le prompt est **ajouté** aux requêtes GPT.
+- Version `manifest.json` → 1.4.5.
