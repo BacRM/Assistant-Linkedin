@@ -1,9 +1,10 @@
-.lrh-toolbar {
-  display: flex;
+.al-toolbar {
+  display: inline-flex;
   gap: 8px;
   margin-top: 8px;
+  flex-wrap: wrap;
 }
-.lrh-suggest-btn {
+.al-btn {
   font: inherit;
   padding: 6px 10px;
   border-radius: 8px;
@@ -11,6 +12,10 @@
   background: white;
   cursor: pointer;
 }
-.lrh-suggest-btn:hover {
-  background: #f3f4f6;
+.al-btn:hover { background: #f3f4f6; }
+.al-loading { opacity: 0.6; pointer-events: none; }
+.al-btn-default {
+  border-color: rgba(0,0,0,0.35);
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.06) inset;
+  font-weight: 600;
 }
