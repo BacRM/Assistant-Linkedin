@@ -1,51 +1,33 @@
-# Assistant LinkedIn (MV3)
+# Reformulation à chaque clic (React)
 
-Extension Chrome qui suggère des réponses intelligentes aux commentaires LinkedIn.
+Ce mini-projet fournit un composant **ProposerReponse** qui reformule le texte affiché à chaque clic sur le bouton **"Proposez une réponse"**.
 
----
+## Fichiers
+- `src/components/ProposerReponse.jsx` : le composant React autonome.
+- `src/App.jsx` : exemple d’intégration.
 
-## ⚙️ Fonctionnalités principales
-- Ajoute automatiquement des boutons dans les zones de commentaires LinkedIn :
-  - **Courte**
-  - **Engageante**
-  - **Professionnelle**
-- Génération **locale** rapide (sans internet)
-- Optionnel : génération **GPT via OpenAI API**
+## Utilisation rapide
+1. Copiez le dossier `src/` dans votre projet React.
+2. Importez le composant :
 
----
+```jsx
+import ProposerReponse from "./components/ProposerReponse";
+```
 
-## 🔑 Configuration OpenAI (optionnelle)
-1. Clique sur **Options** dans l’extension Chrome.  
-2. Entre ta clé OpenAI (format `sk-...`).  
-3. Tu peux aussi spécifier le modèle (par défaut : `gpt-4o-mini`).
+3. Utilisez-le :
+```jsx
+<ProposerReponse originalText="Votre texte ici" />
+```
 
-Sans clé, l’extension continue à fonctionner avec des réponses locales.
+Vous pouvez aussi passer vos propres variantes :
+```jsx
+const variantesPerso = [
+  (t) => t,
+  (t) => `Autrement dit : ${t}`,
+  (t) => `En d'autres termes, ${t}`,
+];
+<ProposerReponse originalText="..." variants={variantesPerso} />
+```
 
----
-
-## 🧩 Changements
-### v1.1.0 — 2025-10-31
-- ✨ Ajout de **3 styles de réponses** : Courte, Engageante, Professionnelle.  
-- 🤖 Intégration **GPT optionnelle** (OpenAI API).  
-- ⚙️ Nouvelle page `options.html` pour gérer la clé API et le modèle.  
-- 🧠 Suggestions locales améliorées quand GPT est inactif.  
-- 🧾 Mise à jour du `manifest.json` (version 1.1.0, permissions OpenAI, options UI).  
-
----
-
-## 🚀 Installation (mode développeur)
-1. Ouvre `chrome://extensions`
-2. Active **Mode développeur**
-3. Clique **Charger l’extension non empaquetée**
-4. Sélectionne le dossier `Assistant-Linkedin`
-
----
-
-## 💡 Conseils
-- Reste poli et concis dans tes interactions LinkedIn.
-- Évite les réponses automatisées en série (risque de blocage LinkedIn).
-- Pense à mettre à jour ton extension quand une nouvelle version est disponible.
-
----
-
-## 🧱 Structure du projet
+## Astuce
+Le composant évite les répétitions jusqu’à épuisement des variantes, puis remélange et recommence.
