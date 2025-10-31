@@ -1,2 +1,51 @@
-<!doctype html><html><head><meta charset='utf-8'></head><body>  <script src="options.js" defer></script>
-</body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Assistant LinkedIn — Options</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'self'; base-uri 'self';"/>
+    <style>
+      body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:24px;max-width:720px}
+      label{display:block;margin:12px 0 6px}
+      input,select,button,textarea{font:inherit}
+      input[type=password],input[type=text]{width:420px;max-width:100%;padding:8px}
+      textarea{width:100%;min-height:80px}
+      .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .status{font-size:13px;margin-top:8px}
+      .ok{color:#0a7}.warn{color:#a70}.err{color:#b00}
+    </style>
+  </head>
+  <body>
+    <h2>Assistant LinkedIn — Options</h2>
+    <p>Ajoutez votre clé OpenAI et configurez les préférences.</p>
+    <label>OpenAI API Key</label>
+    <div class="row">
+      <input id="key" type="password" placeholder="sk-..." />
+      <button id="reveal" type="button">Afficher</button>
+    </div>
+    <label>Modèle</label>
+    <input id="model" type="text" placeholder="gpt-4o-mini" />
+    <label>Consignes personnalisées (optionnel)</label>
+    <textarea id="customPrompt" placeholder="Ex.: Ton bienveillant, éviter les emojis, poser une question ouverte…"></textarea>
+    <label>Langue</label>
+    <select id="language">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+    <label>Nombre de lignes</label>
+    <input id="numLines" type="number" min="1" max="5" step="1" value="1"/>
+    <label>Style par défaut</label>
+    <select id="defaultStyle">
+      <option value="short">Courte</option>
+      <option value="engaging">Engageante</option>
+      <option value="professional">Professionnelle</option>
+    </select>
+    <div class="row" style="margin-top:10px">
+      <button id="save" type="button">Enregistrer</button>
+      <button id="clear" type="button">Supprimer la clé</button>
+      <span id="status" class="status"></span>
+    </div>
+    <script src="options.js" defer></script>
+  </body>
+</html>

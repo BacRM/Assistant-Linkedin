@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Assistant LinkedIn",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "permissions": [
     "storage"
   ],
