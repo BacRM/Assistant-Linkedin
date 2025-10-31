@@ -1,0 +1,16 @@
+.lrh-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.lrh-suggest-btn {
+  font: inherit;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: white;
+  cursor: pointer;
+}
+.lrh-suggest-btn:hover {
+  background: #f3f4f6;
+}
